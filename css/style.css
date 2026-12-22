@@ -73,32 +73,50 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; }
   position: sticky;
   top: 0;
   z-index: 100;
-  background: var(--beige);
-  border-bottom: 1px solid var(--linie);
+  background: var(--rot);
+  border-bottom: 1px solid rgba(231, 227, 221, 0.18);
 }
 .topbar-inner {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  gap: 0.5rem 1.5rem;
-  overflow-x: auto;
-  scrollbar-width: none;
-  padding-top: 0.8rem;
-  padding-bottom: 0.8rem;
+  gap: 1rem;
+  min-height: 4.25rem;
+  flex-wrap: wrap;
 }
-.topbar-logo { font-family: var(--display); font-weight: 600; font-size: 1.15rem; color: var(--rot); }
-.topbar-logo:hover { text-decoration: none; }
-.topbar-nav { display: flex; gap: 1.4rem; }
-.topbar-nav a { color: var(--dunkel); font-weight: 600; font-size: 0.9rem; white-space: nowrap; }
-.topbar-nav a:hover { color: var(--rot); text-decoration: none; }
-
-
-.topbar-inner::-webkit-scrollbar { display: none; }
+.topbar-logo { display: block; line-height: 0; margin: 0.4rem 0; }
+.topbar-logo img { height: 3.1rem; width: auto; display: block; }
+.topbar-nav { display: flex; gap: 0.35rem; }
+.topbar-nav a {
+  color: var(--beige);
+  font-weight: 600;
+  font-size: 0.92rem;
+  white-space: nowrap;
+  padding: 0.5rem 1rem;
+  border-radius: 999px;
+  transition: background 0.15s;
+}
+.topbar-nav a:hover { background: rgba(231, 227, 221, 0.16); text-decoration: none; }
+.topbar-nav a.active { background: var(--beige); color: var(--rot); }
+.topbar-toggle {
+  display: none;
+  background: none;
+  border: 1.5px solid rgba(231, 227, 221, 0.6);
+  border-radius: 999px;
+  color: var(--beige);
+  font: inherit;
+  font-weight: 600;
+  font-size: 0.9rem;
+  padding: 0.45rem 1.1rem;
+  cursor: pointer;
+}
 
 /* ---------- Unterseiten ---------- */
 .page-head { background: var(--rot); color: var(--beige); padding: 3rem 0 2.5rem; }
 .page-head h1 { font-size: clamp(2rem, 5vw, 2.8rem); }
 .page-head p { margin-top: 0.5rem; opacity: 0.85; max-width: 60ch; }
+.button-light { display: inline-block; margin-top: 1.25rem; background: var(--beige); color: var(--rot); font-weight: 600; padding: 0.7rem 1.4rem; border-radius: 999px; }
+.button-light:hover { text-decoration: none; background: var(--weiss); }
 .page { padding: 3.5rem 0 4rem; }
 .page .block + .block { margin-top: 3.5rem; padding-top: 3rem; border-top: 1px solid var(--linie); }
 .block > h2 { font-size: 1.4rem; color: var(--rot); margin-bottom: 1.5rem; }
@@ -205,10 +223,13 @@ h1, h2, h3 { font-family: var(--display); font-weight: 600; line-height: 1.25; }
   .portrait { order: -1; width: 110px; height: 110px; }
   .timeline li { grid-template-columns: 1fr; }
   .post-list li a { grid-template-columns: 1fr; }
-  .topbar-logo { display: none; }
-  .topbar-inner { padding-top: 0.6rem; padding-bottom: 0.6rem; overflow: visible; }
-  .topbar-nav { width: 100%; justify-content: space-between; gap: 0; }
-  .topbar-nav a { font-size: 0.8rem; }
+  .topbar-inner { min-height: 3.6rem; }
+  .topbar-logo img { height: 2.6rem; }
+  .topbar-toggle { display: block; margin-left: auto; }
+  .topbar-nav { display: none; width: 100%; flex-direction: column; gap: 0.35rem; padding: 0.25rem 0 0.9rem; }
+  .topbar.open .topbar-nav { display: flex; }
+  .topbar-nav a { font-size: 1rem; padding: 0.7rem 1.1rem; background: rgba(231, 227, 221, 0.1); }
+  .topbar-nav a.active { background: var(--beige); }
 }
 
 @media (prefers-reduced-motion: reduce) {
