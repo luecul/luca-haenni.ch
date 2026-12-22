@@ -23,7 +23,6 @@
 <nav class="topbar" aria-label="Hauptnavigation">
   <div class="container topbar-inner">
     <a class="topbar-logo" href="{{ '/' | relative_url }}" aria-label="Startseite"><img src="{{ '/assets/img/logo.png' | relative_url }}" alt="Luca Hänni"></a>
-    <button class="topbar-toggle" type="button" aria-expanded="false" aria-controls="menu">Menü</button>
     <div class="topbar-nav" id="menu">
       <a href="{{ '/' | relative_url }}#erfahrung">Erfahrung</a>
       <a href="{{ '/' | relative_url }}#projekte">Projekte</a>
@@ -42,8 +41,5 @@
   <p>&copy; {{ 'now' | date: "%Y" }} Luca Hänni &middot; Bern</p>
 </footer>
 
-<script>
-(function(){var t=document.querySelector('.topbar'),b=document.querySelector('.topbar-toggle');if(!t||!b)return;b.addEventListener('click',function(){var o=t.classList.toggle('open');b.setAttribute('aria-expanded',o);});t.querySelectorAll('.topbar-nav a').forEach(function(a){a.addEventListener('click',function(){t.classList.remove('open');b.setAttribute('aria-expanded',false);});});})();
-</script>
 </body>
 </html>
